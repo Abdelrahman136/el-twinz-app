@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EL-TWINZ | إدارة الشيفت</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="recipes.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header class="top">
+        <div class="top-inner">
+            <div>
+                <h1 class="projectTitle">EL-TWINZ</h1>
+                <p>Restaurant Management System</p>
+            </div>
+            <div class="shift-info">
+                <span>تسجيل جرد الشيفت</span>
+                <span class="shift-status">شيفت جديد</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="layout">
+        <section class="panel sales-panel">
+            <div class="panel-header">
+                <div>
+                    <h2>تسجيل المبيعات</h2>
+                    <p>أدخل الكميات والأسعار من فاتورة الكاشير</p>
+                </div>
+                <span class="panel-icon">🧾</span>
+            </div>
+            
+            <div class="category">
+                <h3>العروض</h3>
+                <div class="product-list">
+                    
+                    <div class="product field">
+                        <label>عرض الكريسبي رانش (سنجل)</label>
+                        <div class="product-controls">
+                            
+                            <div class="control-group">
+                                <span>الكمية</span>
+                                <div class="counter" dir="rtl">
+                                    <button type="button" data-action="increase" data-target="ranshy_single_quantity">+</button>
+                                    <input type="number" min="0" step="1" id="ranshy_single_quantity" class="quantity-input" value="0">
+                                    <button type="button" data-action="decrease" data-target="ranshy_single_quantity">−</button>
+                                </div>
+                            </div>
+                            
+                            <div class="control-group">
+                                <span>السعر</span>
+                                <div class="counter price-counter" dir="rtl">
+                                    <button type="button" data-action="increase" data-target="ranshy_single_price">+</button>
+                                    <input type="number" min="0" step="1" id="ranshy_single_price" class="price-input" value="310">
+                                    <button type="button" data-action="decrease" data-target="ranshy_single_price">−</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-total">
+                            <span>الإجمالي</span>
+                            <strong data-item-total="ranshy_single_quantity">0.00 ج.م</strong>
+                        </div>
+                    </div>
+                    <div class="product field">
+                        <label>عرض أوريجينال بيف محشي جبنة (سنجل)</label>
+                        <div class="product-controls">
+                            
+                            <div class="control-group">
+                                <span>الكمية</span>
+                                <div class="counter" dir="rtl">
+                                    <button type="button" data-action="increase" data-target="original_beef_stuffed_cheese_quantity">+</button>
+                                    <input type="number" min="0" step="1" id="original_beef_stuffed_cheese_quantity" class="quantity-input" value="0">
+                                    <button type="button" data-action="decrease" data-target="original_beef_stuffed_cheese_quantity">−</button>
+                                </div>
+                            </div>
+                            
+                            <div class="control-group">
+                                <span>السعر</span>
+                                <div class="counter price-counter" dir="rtl">
+                                    <button type="button" data-action="increase" data-target="original_beef_stuffed_cheese_price">+</button>
+                                    <input type="number" min="0" step="1" id="original_beef_stuffed_cheese_price" class="price-input" value="300">
+                                    <button type="button" data-action="decrease" data-target="original_beef_stuffed_cheese_price">−</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-total">
+                            <span>الإجمالي</span>
+                            <strong data-item-total="original_beef_stuffed_cheese_quantity">0.00 ج.م</strong>
+                        </div>
+                    </div>
+                    <div class="product field">
+                        <label>عرض أوريجينال كريسبي (سنجل)</label>
+                        <div class="product-controls">
+                            
+                            <div class="control-group">
+                                <span>الكمية</span>
+                                <div class="counter" dir="rtl">
+                                    <button type="button" data-action="increase" data-target="original_chicken_crispy_quantity">+</button>
+                                    <input type="number" min="0" step="1" id="original_chicken_crispy_quantity" class="quantity-input" value="0">
+                                    <button type="button" data-action="decrease" data-target="original_chicken_crispy_quantity">−</button>
+                                </div>
+                            </div>
+                            
+                            <div class="control-group">
+                                <span>السعر</span>
+                                <div class="counter price-counter" dir="rtl">
+                                    <button type="button" data-action="increase" data-target="original_chicken_crispy_price">+</button>
+                                    <input type="number" min="0" step="1" id="original_chicken_crispy_price" class="price-input" value="190">
+                                    <button type="button" data-action="decrease" data-target="original_chicken_crispy_price">−</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-total">
+                            <span>الإجمالي</span>
+                            <strong data-item-total="original_chicken_crispy_quantity">0.00 ج.م</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="category">
+                <h3>تشيكن XLL</h3>
+                <div class="product-list">
+                    
+                    <div class="product field">
+                        <label>تيستي تشيكن (دبل)</label>
+                        <div class="product-controls">
+                            
+                            <div class="control-group">
+                                <span>الكمية</span>
+                                <div class="counter" dir="rtl">
+                                    <button type="button" data-action="increase" data-target="test_chicken_double_quantity">+</button>
+                                    <input type="number" min="0" step="1" id="test_chicken_double_quantity" class="quantity-input" value="0">
+                                    <button type="button" data-action="decrease" data-target="test_chicken_double_quantity">−</button>
+                                </div>
+                            </div>
+                            
+                            <div class="control-group">
+                                <span>السعر</span>
+                                <div class="counter price-counter" dir="rtl">
+                                    <button type="button" data-action="increase" data-target="test_chicken_double_price">+</button>
+                                    <input type="number" min="0" step="1" id="test_chicken_double_price" class="price-input" value="170">
+                                    <button type="button" data-action="decrease" data-target="test_chicken_double_price">−</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-total">
+                            <span>الإجمالي</span>
+                            <strong data-item-total="test_chicken_double_quantity">0.00 ج.م</strong>
+                        </div>
+                    </div>
+                    <div class="product field">
+                        <label>سوبر كرانشي (دبل)</label>
+                        <div class="product-controls">
+                            
+                            <div class="control-group">
+                                <span>الكمية</span>
+                                <div class="counter" dir="rtl">
+                                    <button type="button" data-action="increase" data-target="super_cranchy_double_quantity">+</button>
+                                    <input type="number" min="0" step="1" id="super_cranchy_double_quantity" class="quantity-input" value="0">
+                                    <button type="button" data-action="decrease" data-target="super_cranchy_double_quantity">−</button>
+                                </div>
+                            </div>
+                            
+                            <div class="control-group">
+                                <span>السعر</span>
+                                <div class="counter price-counter" dir="rtl">
+                                    <button type="button" data-action="increase" data-target="super_cranchy_double_price">+</button>
+                                    <input type="number" min="0" step="1" id="super_cranchy_double_price" class="price-input" value="185">
+                                    <button type="button" data-action="decrease" data-target="super_cranchy_double_price">−</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-total">
+                            <span>الإجمالي</span>
+                            <strong data-item-total="super_cranchy_double_quantity">0.00 ج.م</strong>
+                        </div>
+                    </div>
+                    <div class="product field">
+                        <label>كريسبي رانش (دبل)</label>
+                        <div class="product-controls">
+                            
+                            <div class="control-group">
+                                <span>الكمية</span>
+                                <div class="counter" dir="rtl">
+                                    <button type="button" data-action="increase" data-target="crispy_ranch_double_quantity">+</button>
+                                    <input type="number" min="0" step="1" id="crispy_ranch_double_quantity" class="quantity-input" value="0">
+                                    <button type="button" data-action="decrease" data-target="crispy_ranch_double_quantity">−</button>
+                                </div>
+                            </div>
+                            
+                            <div class="control-group">
+                                <span>السعر</span>
+                                <div class="counter price-counter" dir="rtl">
+                                    <button type="button" data-action="increase" data-target="crispy_ranch_double_price">+</button>
+                                    <input type="number" min="0" step="1" id="crispy_ranch_double_price" class="price-input" value="170">
+                                    <button type="button" data-action="decrease" data-target="crispy_ranch_double_price">−</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-total">
+                            <span>الإجمالي</span>
+                            <strong data-item-total="crispy_ranch_double_quantity">0.00 ج.م</strong>
+                        </div>
+                    </div>
+                    <div class="product field">
+                        <label>كريسبي رانش (سنجل)</label>
+                        <div class="product-controls">
+                            
+                            <div class="control-group">
+                                <span>الكمية</span>
+                                <div class="counter" dir="rtl">
+                                    <button type="button" data-action="increase" data-target="crispy_ranch_single_quantity">+</button>
+                                    <input type="number" min="0" step="1" id="crispy_ranch_single_quantity" class="quantity-input" value="0">
+                                    <button type="button" data-action="decrease" data-target="crispy_ranch_single_quantity">−</button>
+                                </div>
+                            </div>
+                            
+                            <div class="control-group">
+                                <span>السعر</span>
+                                <div class="counter price-counter" dir="rtl">
+                                    <button type="button" data-action="increase" data-target="crispy_ranch_single_price">+</button>
+                                    <input type="number" min="0" step="1" id="crispy_ranch_single_price" class="price-input" value="140">
+                                    <button type="button" data-action="decrease" data-target="crispy_ranch_single_price">−</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-total">
+                            <span>الإجمالي</span>
+                            <strong data-item-total="crispy_ranch_single_quantity">0.00 ج.م</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="category">
+                <h3>سماش برجر</h3>
+                <div class="product-list">
+                    
+                    <div class="product field">
+                        <label>بيفي رانش سماش برجر (دبل)</label>
+                        <div class="product-controls">
+                            
+                            <div class="control-group">
+                                <span>الكمية</span>
+                                <div class="counter" dir="rtl">
+                                    <button type="button" data-action="increase" data-target="crispy_ranch_sandwich_double_quantity">+</button>
+                                    <input type="number" min="0" step="1" id="crispy_ranch_sandwich_double_quantity" class="quantity-input" value="0">
+                                    <button type="button" data-action="decrease" data-target="crispy_ranch_sandwich_double_quantity">−</button>
+                                </div>
+                            </div>
+                            
+                            <div class="control-group">
+                                <span>السعر</span>
+                                <div class="counter price-counter" dir="rtl">
+                                    <button type="button" data-action="increase" data-target="crispy_ranch_sandwich_double_price">+</button>
+                                    <input type="number" min="0" step="1" id="crispy_ranch_sandwich_double_price" class="price-input" value="190">
+                                    <button type="button" data-action="decrease" data-target="crispy_ranch_sandwich_double_price">−</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-total">
+                            <span>الإجمالي</span>
+                            <strong data-item-total="crispy_ranch_sandwich_double_quantity">0.00 ج.م</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="category">
+                <h3>وجبات</h3>
+                <div class="product-list">
+                    
+                    <div class="product field">
+                        <label>وجبة قطعتين</label>
+                        <div class="product-controls">
+                            
+                            <div class="control-group">
+                                <span>الكمية</span>
+                                <div class="counter" dir="rtl">
+                                    <button type="button" data-action="increase" data-target="meal_two_slices_quantity">+</button>
+                                    <input type="number" min="0" step="1" id="meal_two_slices_quantity" class="quantity-input" value="0">
+                                    <button type="button" data-action="decrease" data-target="meal_two_slices_quantity">−</button>
+                                </div>
+                            </div>
+                            
+                            <div class="control-group">
+                                <span>السعر</span>
+                                <div class="counter price-counter" dir="rtl">
+                                    <button type="button" data-action="increase" data-target="meal_two_slices_price">+</button>
+                                    <input type="number" min="0" step="1" id="meal_two_slices_price" class="price-input" value="100">
+                                    <button type="button" data-action="decrease" data-target="meal_two_slices_price">−</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-total">
+                            <span>الإجمالي</span>
+                            <strong data-item-total="meal_two_slices_quantity">0.00 ج.م</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="total">
+                <div>
+                    <span>إجمالي عدد الوحدات</span>
+                    <strong id="total_quantity">0</strong>
+                </div>
+                <div class="grand-total-row">
+                    <span>إجمالي الفاتورة</span>
+                    <strong><span id="grand_total">0.00</span> <small>جنيه</small></strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel inventory-panel">
+            <div class="panel-header">
+                <div>
+                    <h2>قائمة المخزون</h2>
+                    <p>سجل رصيد الخامات الموجودة</p>
+                </div>
+                <span class="panel-icon">📦</span>
+            </div>
+            <div class="inventory-summary">
+                <div class="summary-icon">📋</div>
+                <div>
+                    <strong>جرد الخامات</strong>
+                    <p>رصيد بداية الشيفت أو الكمية الحالية</p>
+                </div>
+            </div>
+            <div class="inventory-list" id="inventory_list">
+                
+                <div class="list-item" data-ingredient="chicken">
+                    <div class="avatar chicken">🍗</div>
+                    <div class="info">
+                        <strong class="item-name">فراخ</strong>
+                        <span class="item-unit">قطعة</span>
+                    </div>
+                    <input type="number" min="0" step="1" class="stock-input"
+                        placeholder="الكمية" aria-label="كمية الفراخ">
+                    <div class="stock-details">
+                        <span>الاستهلاك المتوقع</span>
+                        <strong class="used-quantity">0</strong>
+                        <small class="remaining-line">المتبقي: <b class="remaining-stock">—</b></small>
+                    </div>
+                </div>
+                <div class="list-item" data-ingredient="beef">
+                    <div class="avatar beef">🥩</div>
+                    <div class="info">
+                        <strong class="item-name">بيف</strong>
+                        <span class="item-unit">قطعة</span>
+                    </div>
+                    <input type="number" min="0" step="1" class="stock-input"
+                        placeholder="الكمية" aria-label="كمية البيف">
+                    <div class="stock-details">
+                        <span>الاستهلاك المتوقع</span>
+                        <strong class="used-quantity">0</strong>
+                        <small class="remaining-line">المتبقي: <b class="remaining-stock">—</b></small>
+                    </div>
+                </div>
+                <div class="list-item" data-ingredient="mozzarella">
+                    <div class="avatar cheese">🧀</div>
+                    <div class="info">
+                        <strong class="item-name">موتزاريلا</strong>
+                        <span class="item-unit">جرام</span>
+                    </div>
+                    <input type="number" min="0" step="1" class="stock-input"
+                        placeholder="الكمية" aria-label="كمية الموتزاريلا">
+                    <div class="stock-details">
+                        <span>الاستهلاك المتوقع</span>
+                        <strong class="used-quantity">0</strong>
+                        <small class="remaining-line">المتبقي: <b class="remaining-stock">—</b></small>
+                    </div>
+                </div>
+                <div class="list-item" data-ingredient="potato">
+                    <div class="avatar potato">🍟</div>
+                    <div class="info">
+                        <strong class="item-name">بطاطس</strong>
+                        <span class="item-unit">جرام</span>
+                    </div>
+                    <input type="number" min="0" step="1" class="stock-input"
+                        placeholder="الكمية" aria-label="كمية البطاطس">
+                    <div class="stock-details">
+                        <span>الاستهلاك المتوقع</span>
+                        <strong class="used-quantity">0</strong>
+                        <small class="remaining-line">المتبقي: <b class="remaining-stock">—</b></small>
+                    </div>
+                </div>
+                <div class="list-item" data-ingredient="bread">
+                    <div class="avatar bread">🍞</div>
+                    <div class="info">
+                        <strong class="item-name">عيش</strong>
+                        <span class="item-unit">قطعة</span>
+                    </div>
+                    <input type="number" min="0" step="1" class="stock-input"
+                        placeholder="الكمية" aria-label="كمية العيش">
+                    <div class="stock-details">
+                        <span>الاستهلاك المتوقع</span>
+                        <strong class="used-quantity">0</strong>
+                        <small class="remaining-line">المتبقي: <b class="remaining-stock">—</b></small>
+                    </div>
+                </div>
+                <div class="list-item" data-ingredient="sauce">
+                    <div class="avatar sauce">🥫</div>
+                    <div class="info">
+                        <strong class="item-name">صوصات</strong>
+                        <span class="item-unit">جرام</span>
+                    </div>
+                    <input type="number" min="0" step="1" class="stock-input"
+                        placeholder="الكمية" aria-label="كمية الصوصات">
+                    <div class="stock-details">
+                        <span>الاستهلاك المتوقع</span>
+                        <strong class="used-quantity">0</strong>
+                        <small class="remaining-line">المتبقي: <b class="remaining-stock">—</b></small>
+                    </div>
+                </div>
+            </div>
+            <div class="inventory-note">
+                <span>💡</span>
+                <p>اكتب رصيد بداية الشيفت لكل خامة. الاستهلاك المتوقع بيتحسب تلقائيًا من المبيعات والوصفات في recipes.js، والمتبقي = الرصيد − الاستهلاك.</p>
+            </div>
+        </section>
+
+        <!-- Expenses Panel -->
+        <section class="panel expenses-panel" id="expenses_panel">
+
+            <div class="panel-header">
+                <div>
+                    <h2>المصروفات والمسحوبات</h2>
+                    <p>أي فلوس خرجت من الخزنة خلال الشيفت بتتخصم من إجمالي المبيعات</p>
+                </div>
+                <span class="panel-icon">💸</span>
+            </div>
+
+            <div class="expense-chips">
+                    <button type="button" class="chip" data-add-expense="delivery">🛵 الديليفري</button>
+                    <button type="button" class="chip" data-add-expense="food">🍽️ أكل</button>
+                    <button type="button" class="chip" data-add-expense="loan">🤝 سلفة / استلاف</button>
+                    <button type="button" class="chip" data-add-expense="purchase">🛒 مشتريات خامات</button>
+                    <button type="button" class="chip" data-add-expense="other">📝 أخرى</button>
+            </div>
+
+            <div class="expense-list" id="expense_list"></div>
+
+            <p class="expense-empty" id="expense_empty">
+                لسه مفيش مصروفات. اضغط على نوع المصروف فوق علشان تضيفه.
+            </p>
+
+            <div class="expense-breakdown" id="expense_breakdown"></div>
+
+            <div class="net-box">
+                <div class="net-row">
+                    <span>إجمالي المبيعات</span>
+                    <strong><span id="net_sales">0.00</span> ج.م</strong>
+                </div>
+                <div class="net-row">
+                    <span>إجمالي المصروفات</span>
+                    <strong class="minus">− <span id="total_expenses">0.00</span> ج.م</strong>
+                </div>
+                <div class="net-row net-final">
+                    <span>الباقي في الخزنة</span>
+                    <strong><span id="net_remaining">0.00</span> <small>جنيه</small></strong>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>EL-TWINZ © 2026 | Restaurant Management System</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,886 @@
+
+:root {
+    --bg: #eef2f6;
+    --surface: #ffffff;
+    --ink: #12263a;
+    --primary: #183b5b;
+    --accent: #2f80ed;
+    --line: #dbe3ec;
+    --muted: #718096;
+    --success: #198754;
+    --danger: #dc3545;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    direction: rtl;
+    font-family: "IBM Plex Sans Arabic", Tahoma, sans-serif;
+    background-color: var(--bg);
+    color: var(--ink);
+    line-height: 1.7;
+}
+
+
+/* ==============================
+   Header
+============================== */
+
+.top {
+    background-color: var(--ink);
+    color: var(--surface);
+    padding: 25px 20px 85px;
+}
+
+.top-inner {
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.projectTitle {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.top-inner p {
+    color: #b8c8d8;
+    font-size: 0.85rem;
+}
+
+.shift-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+}
+
+.shift-status {
+    background: #244a69;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+}
+
+
+/* ==============================
+   Main Layout
+============================== */
+
+.layout {
+    max-width: 1200px;
+    margin: -55px auto 40px;
+    padding: 0 20px;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(300px, 0.9fr);
+
+    gap: 24px;
+    align-items: start;
+}
+
+
+/* ==============================
+   Panels
+============================== */
+
+.panel {
+    background-color: var(--surface);
+    padding: 22px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(18, 38, 58, 0.04);
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+}
+
+.panel-header h2 {
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.panel-header p {
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.panel-icon {
+    font-size: 1.7rem;
+}
+
+
+/* ==============================
+   Categories
+============================== */
+
+.category {
+    margin-bottom: 24px;
+}
+
+.category h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+
+    border-bottom: 1px solid var(--line);
+}
+
+
+/* ==============================
+   Product Fields
+============================== */
+
+.product-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.product {
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background-color: #fff;
+
+    transition: 0.2s ease;
+}
+
+.product:hover {
+    border-color: #b9cde0;
+    box-shadow: 0 3px 12px rgba(18, 38, 58, 0.04);
+}
+
+.product label {
+    display: block;
+    font-size: 0.92rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.product-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.control-group {
+    min-width: 0;
+}
+
+.control-group > span {
+    display: block;
+    color: var(--muted);
+    font-size: 0.78rem;
+    margin-bottom: 5px;
+}
+
+.counter {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.counter button {
+    width: 34px;
+    height: 36px;
+    flex-shrink: 0;
+
+    border: 1px solid var(--line);
+    border-radius: 8px;
+
+    background: #f4f7fa;
+    color: var(--ink);
+
+    font-size: 1.1rem;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.counter button:hover {
+    background: var(--primary);
+    color: white;
+}
+
+.counter button:active {
+    transform: scale(0.94);
+}
+
+.counter input {
+    width: 100%;
+    min-width: 0;
+    height: 36px;
+
+    text-align: center;
+
+    border: 1px solid var(--line);
+    border-radius: 8px;
+
+    background: #fff;
+    color: var(--ink);
+
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.counter input:focus,
+.stock-input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(47, 128, 237, 0.1);
+}
+
+
+/* Hide number arrows */
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+
+/* ==============================
+   Product Total
+============================== */
+
+.product-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-top: 12px;
+    padding-top: 9px;
+
+    border-top: 1px dashed var(--line);
+
+    font-size: 0.85rem;
+}
+
+.product-total span {
+    color: var(--muted);
+}
+
+.product-total strong {
+    color: var(--primary);
+    font-size: 0.95rem;
+}
+
+
+/* ==============================
+   Invoice Total
+============================== */
+
+.total {
+    margin-top: 25px;
+    padding: 18px;
+
+    border-radius: 12px;
+    background-color: var(--ink);
+    color: white;
+}
+
+.total > div:first-child {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+
+    font-size: 0.9rem;
+}
+
+.grand-total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding-top: 12px;
+}
+
+.grand-total-row > span {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.grand-total-row strong {
+    color: #8ce0b0;
+    font-size: 1.6rem;
+}
+
+.grand-total-row small {
+    font-size: 0.85rem;
+}
+
+
+/* ==============================
+   Inventory Panel
+============================== */
+
+.inventory-summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    background: #f4f7fa;
+    padding: 14px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+}
+
+.inventory-summary strong {
+    font-size: 0.95rem;
+}
+
+.inventory-summary p {
+    color: var(--muted);
+    font-size: 0.78rem;
+}
+
+.summary-icon {
+    width: 42px;
+    height: 42px;
+
+    display: grid;
+    place-items: center;
+
+    background: white;
+    border-radius: 10px;
+    font-size: 1.3rem;
+}
+
+
+/* ==============================
+   Inventory List
+============================== */
+
+.inventory-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.list-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 12px;
+
+    border: 1px solid var(--line);
+    border-radius: 10px;
+
+    transition: 0.2s;
+}
+
+.list-item:hover {
+    border-color: #b9cde0;
+}
+
+.avatar {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 10px;
+    background: #f1f5f9;
+    font-size: 1.3rem;
+}
+
+.info {
+    flex: 1;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.item-name {
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.item-unit {
+    font-size: 0.75rem;
+    color: var(--muted);
+}
+
+.stock-input {
+    width: 90px;
+    height: 38px;
+    flex-shrink: 0;
+
+    border: 1px solid var(--line);
+    border-radius: 8px;
+
+    padding: 5px;
+    text-align: center;
+
+    font-family: inherit;
+    font-size: 0.9rem;
+}
+
+
+/* ==============================
+   Inventory Note
+============================== */
+
+.inventory-note {
+    display: flex;
+    gap: 8px;
+
+    margin-top: 20px;
+    padding: 12px;
+
+    border-radius: 9px;
+    background: #f4f7fa;
+
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+
+/* ==============================
+   Footer
+============================== */
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+
+/* ==============================
+   Tablet
+============================== */
+
+@media (max-width: 900px) {
+
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .inventory-panel {
+        order: 2;
+    }
+
+}
+
+
+/* ==============================
+   Mobile
+============================== */
+
+@media (max-width: 600px) {
+
+    .top {
+        padding: 20px 15px 65px;
+    }
+
+    .top-inner {
+        gap: 10px;
+    }
+
+    .projectTitle {
+        font-size: 1.5rem;
+    }
+
+    .shift-info {
+        font-size: 0.8rem;
+    }
+
+    .layout {
+        margin-top: -40px;
+        padding: 0 12px;
+        gap: 16px;
+    }
+
+    .panel {
+        padding: 15px;
+        border-radius: 12px;
+    }
+
+    .panel-header h2 {
+        font-size: 1.1rem;
+    }
+
+    .product {
+        padding: 11px;
+    }
+
+    .product-controls {
+        gap: 8px;
+    }
+
+    .counter {
+        gap: 3px;
+    }
+
+    .counter button {
+        width: 29px;
+        height: 34px;
+    }
+
+    .counter input {
+        height: 34px;
+        font-size: 0.85rem;
+    }
+
+    .product label {
+        font-size: 0.85rem;
+    }
+
+    .stock-input {
+        width: 75px;
+    }
+
+    .grand-total-row strong {
+        font-size: 1.3rem;
+    }
+
+}
+
+
+/* ==============================
+   RTL Counter Order
+   في اتجاه RTL: أول عنصر يظهر ناحية اليمين.
+   لذلك الترتيب في HTML هو + ثم input ثم -.
+============================== */
+
+.counter {
+    direction: rtl;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.counter button[data-action="increase"] {
+    order: 0;
+    color: var(--success);
+    background: #eaf6ef;
+    border-color: #cfe8d8;
+}
+
+.counter button[data-action="decrease"] {
+    order: 2;
+    color: var(--danger);
+    background: #fff0f1;
+    border-color: #f2d2d5;
+}
+
+.counter input {
+    order: 1;
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+/* ==============================
+   Inventory Consumption
+============================== */
+
+.list-item {
+    min-width: 0;
+}
+
+.stock-input {
+    max-width: 90px;
+    min-width: 65px;
+}
+
+.stock-details {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 76px;
+    text-align: center;
+}
+
+.stock-details span {
+    color: var(--muted);
+    font-size: 0.68rem;
+    white-space: nowrap;
+}
+
+.stock-details strong {
+    color: var(--success);
+    font-size: 0.95rem;
+    font-weight: 700;
+    direction: ltr;
+}
+
+@media (max-width: 600px) {
+    .list-item {
+        gap: 7px;
+        padding: 9px;
+    }
+
+    .stock-details {
+        min-width: 68px;
+    }
+
+    .stock-details span {
+        font-size: 0.62rem;
+    }
+}
+
+
+/* ==============================
+   Remaining Stock (المتبقي النظري)
+============================== */
+
+.stock-details {
+    min-width: 88px;
+}
+
+.remaining-line {
+    margin-top: 2px;
+    color: var(--muted);
+    font-size: 0.68rem;
+    white-space: nowrap;
+}
+
+.remaining-line b {
+    color: var(--ink);
+    font-weight: 700;
+    direction: ltr;
+    unicode-bidi: isolate;
+}
+
+.remaining-stock.shortage {
+    color: var(--danger);
+}
+
+@media (max-width: 600px) {
+    .stock-details {
+        min-width: 76px;
+    }
+}
+
+
+
+/* ==============================
+   Expenses
+============================== */
+
+.expenses-panel {
+    grid-column: 1 / -1;
+}
+
+.expense-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.chip {
+    padding: 8px 14px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: #f4f7fa;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.chip:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+}
+
+.chip:active {
+    transform: scale(0.96);
+}
+
+.expense-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.expense-row {
+    display: grid;
+    grid-template-columns: 170px 1fr 130px 40px;
+    gap: 8px;
+    align-items: center;
+    padding: 10px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+}
+
+.expense-row select,
+.expense-row input {
+    width: 100%;
+    min-width: 0;
+    height: 38px;
+    padding: 5px 10px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 0.9rem;
+}
+
+.expense-row input.expense-amount {
+    text-align: center;
+    font-weight: 700;
+}
+
+.expense-row select:focus,
+.expense-row input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(47, 128, 237, 0.1);
+}
+
+.expense-remove {
+    width: 38px;
+    height: 38px;
+    border: 1px solid #f2d2d5;
+    border-radius: 8px;
+    background: #fff0f1;
+    color: var(--danger);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.expense-remove:hover {
+    background: var(--danger);
+    color: #fff;
+}
+
+.expense-empty {
+    padding: 14px;
+    border: 1px dashed var(--line);
+    border-radius: 10px;
+    color: var(--muted);
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+.expense-empty[hidden] {
+    display: none;
+}
+
+.expense-breakdown {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.expense-breakdown:empty {
+    display: none;
+}
+
+.breakdown-item {
+    padding: 5px 12px;
+    border-radius: 20px;
+    background: #f4f7fa;
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+.breakdown-item b {
+    color: var(--ink);
+}
+
+.net-box {
+    margin-top: 20px;
+    padding: 18px;
+    border-radius: 12px;
+    background-color: var(--ink);
+    color: #fff;
+}
+
+.net-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0;
+    font-size: 0.92rem;
+}
+
+.net-row strong {
+    direction: ltr;
+    unicode-bidi: isolate;
+}
+
+.net-row .minus {
+    color: #ffb3ba;
+}
+
+.net-final {
+    margin-top: 8px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.net-final > span {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.net-final strong {
+    color: #8ce0b0;
+    font-size: 1.6rem;
+}
+
+.net-final strong.negative {
+    color: #ff8a94;
+}
+
+@media (max-width: 600px) {
+    .expense-row {
+        grid-template-columns: 1fr 110px 38px;
+        grid-template-areas:
+            "cat amount remove"
+            "note note note";
+    }
+
+    .expense-row .expense-category { grid-area: cat; }
+    .expense-row .expense-amount   { grid-area: amount; }
+    .expense-row .expense-remove   { grid-area: remove; }
+    .expense-row .expense-note     { grid-area: note; }
+
+    .net-final strong {
+        font-size: 1.3rem;
+    }
+}
